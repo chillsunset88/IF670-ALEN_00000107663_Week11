@@ -11,25 +11,16 @@ export default function TabLayout() {
 
   return (
     <Tabs
-      screenOptions={{
-        tabBarActiveTintColor: Colors[colorScheme ?? 'light'].tint,
+      screenOptions={({ route }) => ({
         headerShown: false,
+        tabBarActiveTintColor: Colors[colorScheme ?? 'light'].tint,
         tabBarButton: HapticTab,
-      }}>
-      <Tabs.Screen
-        name="index"
-        options={{
-          title: 'Home',
-          tabBarIcon: ({ color }) => <IconSymbol size={28} name="house.fill" color={color} />,
-        }}
-      />
-      <Tabs.Screen
-        name="explore"
-        options={{
-          title: 'Explore',
-          tabBarIcon: ({ color }) => <IconSymbol size={28} name="paperplane.fill" color={color} />,
-        }}
-      />
-    </Tabs>
+        title: route.name === 'index' ? 'Home' : route.name === 'explore' ? 'Explore' : route.name,
+        tabBarIcon: ({ color }) => {
+          const iconName = route.name === 'index' ? 'house.fill' : 'paperplane.fill';
+          return <IconSymbol size={28} name={iconName} color={color} />;
+        },
+      })}
+    />
   );
 }
